@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Avaliação de Aluno</title>
+    <script>
+        class Aluno {
+  constructor(nome) {
+    this.nome = nome;
+    this.notas = [];
+  }
+
+  adicionarNota(nota) {
+    if (nota < 0 || nota > 10) {
+      console.log("Nota inválida. Deve estar entre 0 e 10.");
+      return;
+    }
+    this.notas.push(nota);
+    console.log(`Nota ${nota} adicionada para ${this.nome}.`);
+  }
+
+  calcularMedia() {
+    if (this.notas.length === 0) {
+      console.log("Nenhuma nota cadastrada.");
+      return 0;
+    }
+    const soma = this.notas.reduce((acc, nota) => acc + nota, 0);
+    return soma / this.notas.length;
+  }
+
+  verificarAprovacao() {
+    const media = this.calcularMedia();
+
+    if (media >= 7) {
+      console.log(`${this.nome} está Aprovado. Média: ${media.toFixed(2)}`);
+    } else if (media >= 5) {
+      console.log(`${this.nome} está Em Recuperação. Média: ${media.toFixed(2)}`);
+    } else {
+      console.log(`${this.nome} está Reprovado. Média: ${media.toFixed(2)}`);
+    }
+  }
+}
+const aluno1 = new Aluno("Cezar");
+aluno1.adicionarNota(8);
+aluno1.adicionarNota(7.5);
+aluno1.adicionarNota(9);
+aluno1.verificarAprovacao(); 
+
+const aluno2 = new Aluno("Zampier");
+aluno2.adicionarNota(6);
+aluno2.adicionarNota(5.5);
+aluno2.verificarAprovacao(); 
+
+const aluno3 = new Aluno("Guilherme");
+aluno3.adicionarNota(3);
+aluno3.adicionarNota(4);
+aluno3.verificarAprovacao();
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

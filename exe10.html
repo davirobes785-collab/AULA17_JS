@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixeiro Automático / Eletrodoméstico Inteligente</title>
+    <script>
+        class Televisao {
+  constructor() {
+    this.canalAtual = 1;
+    this.volume = 10;
+    this.ligada = false;
+    this.VOLUME_MAX = 100;
+    this.VOLUME_MIN = 0;
+  }
+  ligar() {
+    if (this.ligada) {
+      console.log("A TV já está ligada.");
+      return;
+    }
+    this.ligada = true;
+    console.log("TV ligada.");
+  }
+  desligar() {
+    if (!this.ligada) {
+      console.log("A TV já está desligada.");
+      return;
+    }
+    this.ligada = false;
+    console.log("TV desligada.");
+  }
+  verificarLigada() {
+    if (!this.ligada) {
+      console.log("A TV está desligada! Ligue-a primeiro.");
+      return false;
+    }
+    return true;
+  }
+  aumentarVolume(incremento = 10) {
+    if (!this.verificarLigada()) return;
+
+    if (this.volume + incremento > this.VOLUME_MAX) {
+      this.volume = this.VOLUME_MAX;
+      console.log(`Volume no máximo: ${this.volume}.`);
+      return;
+    }
+    this.volume += incremento;
+    console.log(`Volume aumentado para ${this.volume}.`);
+  }
+  diminuirVolume(decremento = 10) {
+    if (!this.verificarLigada()) return;
+
+    if (this.volume - decremento < this.VOLUME_MIN) {
+      this.volume = this.VOLUME_MIN;
+      console.log(`Volume no mínimo: ${this.volume}.`);
+      return;
+    }
+    this.volume -= decremento;
+    console.log(`Volume diminuído para ${this.volume}.`);
+  }
+  mudarCanal(novoCanal) {
+    if (!this.verificarLigada()) return;
+
+    if (novoCanal <= 0) {
+      console.log("Canal inválido.");
+      return;
+    }
+    this.canalAtual = novoCanal;
+    console.log(`Canal alterado para ${this.canalAtual}.`);
+  }
+}
+const tv = new Televisao();
+tv.mudarCanal(5);       
+tv.aumentarVolume();     
+tv.ligar();              
+tv.mudarCanal(5);         
+tv.aumentarVolume(20);    
+tv.aumentarVolume(90);    
+tv.diminuirVolume(150);   
+tv.desligar();             
+tv.mudarCanal(10);        
+</script>
+</head>
+<body>
+    
+</body>
+</html>

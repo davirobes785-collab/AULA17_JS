@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personagem de RPG</title>
+    <script>
+        class Personagem {
+  constructor(nome, vida = 100, ataque = 15) {
+    this.nome = nome;
+    this.vida = vida;
+    this.ataque = ataque;
+  }
+
+  atacar(alvo) {
+    if (this.vida <= 0) {
+      console.log(`${this.nome} está derrotado e não pode atacar.`);
+      return;
+    }
+
+    if (alvo.vida <= 0) {
+      console.log(`${alvo.nome} já foi derrotado e não pode ser atacado.`);
+      return;
+    }
+
+    alvo.vida -= this.ataque;
+    if (alvo.vida < 0) alvo.vida = 0;
+
+    console.log(
+      `${this.nome} atacou ${alvo.nome} causando ${this.ataque} de dano. Vida restante de ${alvo.nome}: ${alvo.vida}.`
+    );
+
+    if (alvo.vida <= 0) {
+      console.log(`${alvo.nome} foi derrotado!`);
+    }
+  }
+}
+const heroi = new Personagem("Legolas", 100, 30);
+const vilao = new Personagem("Orcs", 80, 20);
+
+heroi.atacar(vilao);  
+vilao.atacar(heroi);  
+heroi.atacar(vilao);  
+heroi.atacar(vilao);  
+vilao.atacar(heroi);  
+</script>
+</head>
+<body>
+    
+</body>
+</html>

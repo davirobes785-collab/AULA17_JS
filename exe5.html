@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frota de Veículos e Filtros Dinâmicos</title>
+    <script>
+        class Carro {
+  constructor(marca, modelo, ano, preco) {
+    this.marca = marca;
+    this.modelo = modelo;
+    this.ano = ano;
+    this.preco = preco;
+  }
+}
+const frota = [
+  new Carro("Toyota", "Yaris", 2022, 120000),
+  new Carro("Honda", "City", 2020, 105000),
+  new Carro("Volkswagen", "Polo", 2018, 85000),
+  new Carro("Chevrolet", "Tracker", 2023, 95000),
+  new Carro("Ford", "Fiesta", 2015, 45000),
+];
+function filtrarCarrosPorAno(frota, anoMinimo) {
+  return frota.filter((carro) => carro.ano >= anoMinimo);
+}
+function calcularValorTotalFrota(frota) {
+  return frota.reduce((total, carro) => total + carro.preco, 0);
+}
+console.log("--- Frota completa ---");
+frota.forEach((carro) =>
+  console.log(`${carro.marca} ${carro.modelo} (${carro.ano}) - R$${carro.preco.toLocaleString("pt-BR")}`)
+);
+
+console.log("\n--- Carros a partir de 2020 ---");
+const carrosRecentes = filtrarCarrosPorAno(frota, 2020);
+carrosRecentes.forEach((carro) =>
+  console.log(`${carro.marca} ${carro.modelo} (${carro.ano}) - R$${carro.preco.toLocaleString("pt-BR")}`)
+);
+
+console.log("\n--- Valor total da frota ---");
+const valorTotal = calcularValorTotalFrota(frota);
+console.log(`R$${valorTotal.toLocaleString("pt-BR")}`);
+</script>
+</head>
+<body>
+    
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Conta Bancária</title>
+    <script>
+        class ContaBancaria {
+  constructor(titular, saldoInicial = 0) {
+    this.titular = titular;
+    this.saldo = saldoInicial;
+  }
+
+  depositar(valor) {
+    if (valor <= 0) {
+      console.log("Valor de depósito inválido.");
+      return;
+    }
+    this.saldo += valor;
+    console.log(`Depósito de R$${valor.toFixed(2)} realizado. Saldo atual: R$${this.saldo.toFixed(2)}`);
+  }
+
+  sacar(valor) {
+    if (valor > this.saldo) {
+      console.log(`Saldo insuficiente para sacar R$${valor.toFixed(2)}. Saldo atual: R$${this.saldo.toFixed(2)}`);
+      return;
+    }
+    this.saldo -= valor;
+    console.log(`Saque de R$${valor.toFixed(2)} realizado. Saldo atual: R$${this.saldo.toFixed(2)}`);
+  }
+}
+const conta = new ContaBancaria("Fabio", 100);
+
+conta.depositar(350);
+conta.depositar(50);   
+conta.sacar(100);       
+conta.sacar(1000);      
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

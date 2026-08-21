@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca e Sistema de Empréstimos</title>
+    <script>
+        class Livro {
+  constructor(titulo, autor) {
+    this.titulo = titulo;
+    this.autor = autor;
+    this.disponivel = true;
+  }
+
+  emprestar() {
+    if (!this.disponivel) {
+      console.log(`O livro "${this.titulo}" já está emprestado e não pode ser retirado novamente.`);
+      return;
+    }
+    this.disponivel = false;
+    console.log(`Livro "${this.titulo}" emprestado com sucesso.`);
+  }
+
+  devolver() {
+    if (this.disponivel) {
+      console.log(`O livro "${this.titulo}" já estava disponível.`);
+      return;
+    }
+    this.disponivel = true;
+    console.log(`Livro "${this.titulo}" devolvido com sucesso.`);
+  }
+}
+
+class Biblioteca {
+  constructor() {
+    this.acervo = [];
+  }
+
+  adicionarLivro(livro) {
+    this.acervo.push(livro);
+    console.log(`Livro "${livro.titulo}" adicionado ao acervo.`);
+  }
+
+  listarDisponiveis() {
+    console.log("\n--- Livros disponíveis ---");
+    const disponiveis = this.acervo.filter((livro) => livro.disponivel);
+
+    if (disponiveis.length === 0) {
+      console.log("Nenhum livro disponível no momento.");
+      return;
+    }
+
+    disponiveis.forEach((livro) =>
+      console.log(`- "${livro.titulo}" de ${livro.autor}`)
+    );
+    console.log("---------------------------\n");
+  }
+}
+const biblioteca = new Biblioteca();
+
+const livro1 = new Livro("A arte da guerra", "Sun tzu");
+const livro2 = new Livro("Revolução dos bicho", "George Orwell");
+const livro3 = new Livro("Senhor dos anéis", "J.R.R. Tolkien");
+
+biblioteca.adicionarLivro(livro1);
+biblioteca.adicionarLivro(livro2);
+biblioteca.adicionarLivro(livro3);
+biblioteca.listarDisponiveis(); 
+livro1.emprestar(); 
+livro1.emprestar(); 
+biblioteca.listarDisponiveis(); 
+livro1.devolver(); 
+biblioteca.listarDisponiveis();
+
+</script>
+</head>
+<body>
+    
+</body>
+</html>

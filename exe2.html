@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termostato e Controle de Temperatura</title>
+    <script>
+        javascript
+class Termostato {
+  constructor(temperaturaBase = 20) {
+    this.temperatura = temperaturaBase;
+    this.TEMP_MAX = 35;
+    this.TEMP_MIN = 10;
+  }
+
+  aumentarTemp(incremento = 1) {
+    if (this.temperatura + incremento > this.TEMP_MAX) {
+      this.temperatura = this.TEMP_MAX;
+      console.log(`Aviso: limite máximo de ${this.TEMP_MAX}°C atingido!`);
+      return;
+    }
+    this.temperatura += incremento;
+    console.log(`Temperatura aumentada para ${this.temperatura}°C.`);
+  }
+
+  diminuirTemp(decremento = 1) {
+    if (this.temperatura - decremento < this.TEMP_MIN) {
+      this.temperatura = this.TEMP_MIN;
+      console.log(`Aviso: limite mínimo de ${this.TEMP_MIN}°C atingido!`);
+      return;
+    }
+    this.temperatura -= decremento;
+    console.log(`Temperatura diminuída para ${this.temperatura}°C.`);
+  }
+
+  status() {
+    console.log(`Temperatura atual: ${this.temperatura.toFixed(1)}°C`);
+  }
+}
+const termostato = new Termostato(20);
+
+termostato.status();         
+termostato.aumentarTemp(10);  
+termostato.aumentarTemp(10); 
+termostato.status();          
+termostato.diminuirTemp(30);  
+termostato.status();      
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
